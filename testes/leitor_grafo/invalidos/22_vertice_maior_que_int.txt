@@ -1,0 +1,3 @@
+# fonte cabe em long long mas não em int
+5000000000 1 4294967296 3
+0 3 1 1
