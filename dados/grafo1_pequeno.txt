@@ -1,0 +1,12 @@
+# Grafo 1 - pequeno (4 vértices, 5 arestas)
+# Caso básico para conferir a leitura e o algoritmo à mão.
+# Resposta esperada: fluxo máximo = 6, custo mínimo = 24
+#
+# n m s t
+4 5 0 3
+# u v capacidade custo
+0 1 4 2
+0 2 2 2
+1 2 2 1
+1 3 3 3
+2 3 5 1
