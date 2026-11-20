@@ -1,0 +1,26 @@
+#include <exception>
+#include <iostream>
+
+#include "leitor_grafo.hpp"
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        std::cerr << "Uso: " << argv[0] << " <arquivo_do_grafo>\n";
+        return 1;
+    }
+
+    try {
+        Grafo g = lerGrafo(argv[1]);
+
+        std::cout << "Vértices: " << g.n << " | Arestas: " << g.arestas.size()
+                  << " | Fonte: " << g.fonte << " | Sumidouro: " << g.sumidouro << "\n";
+        for (const auto &a : g.arestas)
+            std::cout << "  " << a.u << " -> " << a.v
+                      << "  capacidade=" << a.capacidade
+                      << "  custo=" << a.custo << "\n";
+    } catch (const std::exception &e) {
+        std::cerr << "Erro: " << e.what() << "\n";
+        return 1;
+    }
+    return 0;
+}
