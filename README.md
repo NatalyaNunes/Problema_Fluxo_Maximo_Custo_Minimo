@@ -11,7 +11,7 @@ Leitura de grafos (capacidade e custo por aresta) para o problema de fluxo máxi
 ├── src/                # Implementações (.cpp)
 │   ├── leitor_grafo.cpp
 │   └── main.cpp
-├── dados/              # Grafos de entrada
+├── grafos/              # Grafos de entrada
 │   ├── grafo1_pequeno.txt
 │   ├── grafo2_medio.txt
 │   └── grafo3_desvio.txt
@@ -25,7 +25,7 @@ Leitura de grafos (capacidade e custo por aresta) para o problema de fluxo máxi
 ## Testes
 
 ```bash
-./testar.sh      # compila e roda os grafos de dados/ e os testes de testes/
+./testar.sh      # compila e roda os grafos de grafos/ e os testes de testes/
 ./testar.sh -v   # mostra também a saída do programa para cada arquivo
 ```
 
@@ -44,7 +44,7 @@ se os inválidos foram **rejeitados**, e mostra `PASSOU`/`FALHOU` para cada um.
 
 ```bash
 g++ -std=c++17 -Wall -Iinclude src/*.cpp -o fluxo
-./fluxo dados/grafo1_pequeno.txt
+./fluxo grafos/grafo1_pequeno.txt
 ```
 
 ## Formato do arquivo de entrada

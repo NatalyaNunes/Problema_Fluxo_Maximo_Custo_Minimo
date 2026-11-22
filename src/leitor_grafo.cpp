@@ -22,11 +22,11 @@ std::runtime_error erro(const std::string &arq, int linha, const std::string &ms
     return std::runtime_error(arq + ":" + std::to_string(linha) + ": " + msg);
 }
 
-std::vector<long long> lerInteiros(const std::string &linha, int k,
+std::vector<long long> lerInteiros(const std::string &linha,
                                    const std::string &arq, int num,
                                    const std::string &formato) {
     std::istringstream ss(linha);
-    std::vector<long long> v(k);
+    std::vector<long long> v(4);
     for (auto &x : v)
         if (!(ss >> x)) throw erro(arq, num, "esperado '" + formato + "'");
     std::string sobra;
@@ -46,7 +46,7 @@ Grafo lerGrafo(const std::string &caminho) {
     if (!proximaLinha(in, linha, num))
         throw std::runtime_error(caminho + ": arquivo vazio");
 
-    auto cab = lerInteiros(linha, 4, caminho, num, "n m s t");
+    auto cab = lerInteiros(linha, caminho, num, "n m s t");
     long long n = cab[0], m = cab[1], s = cab[2], t = cab[3];
 
     if (n <= 0) throw erro(caminho, num, "n deve ser positivo");
@@ -65,7 +65,7 @@ Grafo lerGrafo(const std::string &caminho) {
 
     long long lidas = 0;
     while (proximaLinha(in, linha, num)) {
-        auto a = lerInteiros(linha, 4, caminho, num, "u v capacidade custo");
+        auto a = lerInteiros(linha, caminho, num, "u v capacidade custo");
         long long u = a[0], v = a[1], cap = a[2], custo = a[3];
         if (u < 0 || u >= n || v < 0 || v >= n)
             throw erro(caminho, num, "vértice fora de 0.." + std::to_string(n - 1));
