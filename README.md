@@ -1,0 +1,56 @@
+# Fluxo Máximo com Custo Mínimo
+
+Leitura de grafos (capacidade e custo por aresta) para o problema de fluxo máximo com custo mínimo, em C++.
+
+## Estrutura
+
+```
+.
+├── include/            # Headers (.hpp)
+│   └── leitor_grafo.hpp  # Structs do grafo + lerGrafo()
+├── src/                # Implementações (.cpp)
+│   ├── leitor_grafo.cpp
+│   └── main.cpp
+├── grafos/              # Grafos de entrada
+│   ├── grafo1_pequeno.txt
+│   ├── grafo2_medio.txt
+│   └── grafo3_desvio.txt
+├── testes/
+│   └── leitor_grafo/   # testes das mensagens do leitor
+│       ├── invalidos/      # arquivos que o leitor deve REJEITAR (um erro por arquivo)
+│       └── casos_limite/   # formatos incomuns que o leitor deve ACEITAR
+└── testar.sh           # roda todos os testes
+```
+
+## Testes
+
+```bash
+./testar.sh      # compila e roda os grafos de grafos/ e os testes de testes/
+./testar.sh -v   # mostra também a saída do programa para cada arquivo
+```
+
+O script confere se os grafos válidos e os casos limite foram **aceitos** e
+se os inválidos foram **rejeitados**, e mostra `PASSOU`/`FALHOU` para cada um.
+
+## Grafos de teste
+
+| Arquivo | Vértices | Arestas | Fluxo máximo | Custo mínimo | O que testa |
+|---|---|---|---|---|---|
+| `grafo1_pequeno.txt` | 4 | 5 | 6 | 24 | caso básico, dá para conferir à mão |
+| `grafo2_medio.txt` | 6 | 10 | 14 | 137 | vários caminhos com custos diferentes |
+| `grafo3_desvio.txt` | 8 | 10 | 5 | 35 | precisa usar aresta reversa; tem vértice isolado |
+
+## Compilar e executar
+
+```bash
+g++ -std=c++17 -Wall -Iinclude src/*.cpp -o fluxo
+./fluxo grafos/grafo1_pequeno.txt
+```
+
+## Formato do arquivo de entrada
+
+```
+# comentários e linhas em branco são ignorados
+n m s t               # nº de vértices, nº de arestas, fonte, sumidouro
+u v capacidade custo  # uma linha por aresta (vértices de 0 a n-1)
+```
