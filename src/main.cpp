@@ -2,6 +2,7 @@
 #include <iostream>
 
 #include "leitor_grafo.hpp"
+#include "grafo_residual.hpp"
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
@@ -18,9 +19,17 @@ int main(int argc, char *argv[]) {
             std::cout << "  " << a.u << " -> " << a.v
                       << "  capacidade=" << a.capacidade
                       << "  custo=" << a.custo << "\n";
+
+        GrafoResidual grafoResidual(g);
+
+        long long fluxoMaximo = grafoResidual.fordFulkerson(g.fonte, g.sumidouro);
+
+        std::cout<< "Fluxo maximo: " << fluxoMaximo << '\n';
+
     } catch (const std::exception &e) {
         std::cerr << "Erro: " << e.what() << "\n";
         return 1;
     }
+
     return 0;
 }
