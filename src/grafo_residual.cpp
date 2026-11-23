@@ -5,6 +5,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <vector>
+#include <queue>
 
 // Cria o grafo residual a partir do grafo recebido
 GrafoResidual::GrafoResidual(const Grafo& grafo)
@@ -31,23 +32,31 @@ void GrafoResidual::adicionarAresta(int origem, int destino, long long capacidad
     adjacencias[destino].push_back(indiceDireta + 1);
 }
  
-bool GrafoResidual::dfs(int origem, int sumidouro, std::vector<bool>& visitado, std::vector<int>& verticeAnterior, std::vector<std::size_t>& arestaAnterior) const {
+bool GrafoResidual::bfs(int origem, int sumidouro, std::vector<bool>& visitado, std::vector<int>& verticeAnterior, std::vector<std::size_t>& arestaAnterior) const {
+
+    std::queue<int> fila;
+    
+    fila.push(origem);
     visitado[origem] = true;
 
-    if (origem == sumidouro) {
-        return true;
-    }
+    while(!fila.empty()) {
+        int atual = fila.front();
+        fila.pop();
 
-    for (std::size_t indiceAresta : adjacencias[origem]) {
-        const ArestaFluxo& aresta = arestas[indiceAresta];
-        int destino = aresta.destino;
+        for (std::size_t indiceAresta :adjacencias[atual]) {
+            const ArestaFluxo& aresta = arestas[indiceAresta];
+            int destino = aresta.destino;
 
-        if (!visitado[destino] && aresta.capacidadeResidual() > 0) {
-            verticeAnterior[destino] = origem;
-            arestaAnterior[destino] = indiceAresta;
+            if (!visitado[destino] && aresta.capacidadeResidual() > 0) {
+                visitado[destino] = true;
+                verticeAnterior[destino] = atual;
+                arestaAnterior[destino] = indiceAresta;
 
-            if (dfs(destino, sumidouro, visitado, verticeAnterior, arestaAnterior)) {
-                return true;
+                if (destino == sumidouro) {
+                    return true;
+                }
+
+                fila.push(destino);
             }
         }
     }
@@ -67,10 +76,10 @@ bool GrafoResidual::existeCaminhoAumentante(int fonte, int sumidouro, std::vecto
 
     verticeAnterior[fonte] = fonte;
 
-    return dfs(fonte,sumidouro,visitado,verticeAnterior,arestaAnterior);
+    return bfs(fonte,sumidouro,visitado,verticeAnterior,arestaAnterior);
 }
 
-long long GrafoResidual::fordFulkerson(int fonte, int sumidouro) {
+long long GrafoResidual::edmondsKarp(int fonte, int sumidouro) {
     if (fonte == sumidouro) {
         return 0;
     }

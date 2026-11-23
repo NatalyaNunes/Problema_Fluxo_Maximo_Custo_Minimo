@@ -22,7 +22,7 @@ int main(int argc, char *argv[]) {
 
         GrafoResidual grafoResidual(g);
 
-        long long fluxoMaximo = grafoResidual.fordFulkerson(g.fonte, g.sumidouro);
+        long long fluxoMaximo = grafoResidual.edmondsKarp(g.fonte, g.sumidouro);
 
         std::cout<< "Fluxo maximo: " << fluxoMaximo << '\n';
 

@@ -28,12 +28,12 @@ class GrafoResidual {
 
         explicit GrafoResidual(std::size_t quantidadeVertices): adjacencias(quantidadeVertices) {}
 
-        long long fordFulkerson(int fonte, int sumidouro);
+        long long edmondsKarp(int fonte, int sumidouro);
 
     private:
         void adicionarAresta(int origem, int destino, long long capacidade, long long custo);
 
         bool existeCaminhoAumentante(int fonte, int sumidouro, std::vector<int>& verticeAnterior, std::vector<std::size_t>& arestaAnterior) const;
 
-        bool dfs(int origem, int sumidouro, std::vector<bool>& visitado, std::vector<int>& verticeAnterior, std::vector<std::size_t>& arestaAnterior) const;
+        bool bfs(int origem, int sumidouro, std::vector<bool>& visitado, std::vector<int>& verticeAnterior, std::vector<std::size_t>& arestaAnterior) const;
 };
