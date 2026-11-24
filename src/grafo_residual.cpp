@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <vector>
 #include <queue>
+#include <algorithm>
 
 // Cria o grafo residual a partir do grafo recebido
 GrafoResidual::GrafoResidual(const Grafo& grafo)
@@ -116,4 +117,94 @@ long long GrafoResidual::edmondsKarp(int fonte, int sumidouro) {
     }
 
     return fluxoMaximo;
+}
+
+std::optional<ResultadoCaminho> GrafoResidual::menorCaminho(int fonte, int sumidouro) const {
+
+    const long long INF = std::numeric_limits<long long>::max();
+
+    if (fonte < 0 || fonte >= static_cast<int>(adjacencias.size()) ||
+        sumidouro < 0 || sumidouro >= static_cast<int>(adjacencias.size())) {
+        throw std::out_of_range("Vertice invalido");
+    }
+
+    int n = static_cast<int>(adjacencias.size());
+
+    std::vector<long long> distancia(n, INF);
+
+    std::vector<std::size_t> arestaAnterior(n,std::numeric_limits<std::size_t>::max());
+
+    distancia[fonte] = 0;
+
+    // Algoritmo de Bellman-Ford
+    for (int i = 0; i < n - 1; i++) {
+
+        bool houveAlteracao = false;
+
+        for (int u = 0; u < n; u++) {
+
+            if (distancia[u] == INF) {
+                continue;
+            }
+
+            for (std::size_t indice : adjacencias[u]) {
+
+                const ArestaFluxo& aresta = arestas[indice];
+
+                if (aresta.capacidadeResidual() <= 0) {
+                    continue;
+                }
+
+                int v = aresta.destino;
+
+                long long novoCusto = distancia[u] + aresta.custo;
+
+                if (novoCusto < distancia[v]) {
+
+                    distancia[v] = novoCusto;
+                    arestaAnterior[v] = indice;
+
+                    houveAlteracao = true;
+                }
+            }
+        }
+
+        if (!houveAlteracao) {
+            break;
+        }
+    }
+
+    // Verifica se existe ciclo negativo alcancavel
+    for (int u = 0; u < n; u++) {
+
+        if (distancia[u] == INF) {
+            continue;
+        }
+
+        for (std::size_t indice : adjacencias[u]) {
+
+            const ArestaFluxo& aresta = arestas[indice];
+
+            if (aresta.capacidadeResidual() <= 0) {
+                continue;
+            }
+
+            int v = aresta.destino;
+
+            if (distancia[u] + aresta.custo < distancia[v]) {
+                throw std::runtime_error(
+                    "Ciclo de custo negativo detectado"
+                );
+            }
+        }
+    }
+
+    if (distancia[sumidouro] == INF) {
+        return std::nullopt;
+    }
+
+    return ResultadoCaminho{
+        distancia[sumidouro],
+        arestaAnterior
+    };
 }

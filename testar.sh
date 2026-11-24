@@ -44,7 +44,7 @@ testar() {
 
 echo
 echo "== Grafos válidos (devem ser aceitos)"
-for f in dados/*.txt; do testar "$f" aceitar; done
+for f in grafos/*.txt; do testar "$f" aceitar; done
 
 echo
 echo "== Casos limite (devem ser aceitos)"
