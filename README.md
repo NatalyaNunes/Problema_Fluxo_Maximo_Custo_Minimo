@@ -11,28 +11,30 @@ Leitura de grafos (capacidade e custo por aresta) para o problema de fluxo máxi
 ├── src/                # Implementações (.cpp)
 │   ├── leitor_grafo.cpp
 │   └── main.cpp
-├── grafos/              # Grafos de entrada
-│   ├── grafo1_pequeno.txt
-│   ├── grafo2_medio.txt
-│   └── grafo3_desvio.txt
-├── testes/
-│   └── leitor_grafo/   # testes das mensagens do leitor
-│       ├── invalidos/      # arquivos que o leitor deve REJEITAR (um erro por arquivo)
-│       └── casos_limite/   # formatos incomuns que o leitor deve ACEITAR
-└── testar.sh           # roda todos os testes
+└── tests/
+    ├── data/               # grafos usados nos testes
+    │   ├── valid/          # grafos de entrada válidos
+    │   │   ├── grafo1_pequeno.txt
+    │   │   ├── grafo2_medio.txt
+    │   │   └── grafo3_desvio.txt
+    │   ├── edge_cases/     # formatos incomuns que o leitor deve ACEITAR
+    │   └── invalid/        # arquivos que o leitor deve REJEITAR (um erro por arquivo)
+    └── run_tests.sh        # roda todos os testes
 ```
 
 ## Testes
 
 ```bash
-./testar.sh      # compila e roda os grafos de grafos/ e os testes de testes/
-./testar.sh -v   # mostra também a saída do programa para cada arquivo
+tests/run_tests.sh      # compila e roda todos os grafos de tests/data/
+tests/run_tests.sh -v   # mostra também a saída do programa para cada arquivo
 ```
 
 O script confere se os grafos válidos e os casos limite foram **aceitos** e
 se os inválidos foram **rejeitados**, e mostra `PASSOU`/`FALHOU` para cada um.
 
 ## Grafos de teste
+
+Arquivos em `tests/data/valid/`:
 
 | Arquivo | Vértices | Arestas | Fluxo máximo | Custo mínimo | O que testa |
 |---|---|---|---|---|---|
@@ -44,7 +46,7 @@ se os inválidos foram **rejeitados**, e mostra `PASSOU`/`FALHOU` para cada um.
 
 ```bash
 g++ -std=c++17 -Wall -Iinclude src/*.cpp -o fluxo
-./fluxo grafos/grafo1_pequeno.txt
+./fluxo tests/data/valid/grafo1_pequeno.txt
 ```
 
 ## Formato do arquivo de entrada

@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Compila o projeto e roda o leitor nos grafos de dados/ e nos testes de testes/leitor_grafo/.
-#   - dados/*.txt e testes/leitor_grafo/casos_limite/*.txt devem ser ACEITOS (saída 0)
-#   - testes/leitor_grafo/invalidos/*.txt devem ser REJEITADOS (saída diferente de 0)
+# Compila o projeto e roda o programa nos grafos de tests/data/.
+#   - tests/data/valid/*.txt e tests/data/edge_cases/*.txt devem ser ACEITOS (saída 0)
+#   - tests/data/invalid/*.txt devem ser REJEITADOS (saída diferente de 0)
 #
-# Uso: ./testar.sh        (mostra só o resumo de cada arquivo)
-#      ./testar.sh -v     (mostra também a saída do programa)
+# Uso: tests/run_tests.sh        (mostra só o resumo de cada arquivo)
+#      tests/run_tests.sh -v     (mostra também a saída do programa)
 
-cd "$(dirname "$0")" || exit 1
+# Obtém o diretório onde o script está localizado (tests/) e muda o diretório
+# de trabalho para o diretório pai (raiz do projeto). Assim, o script sempre
+# roda a partir da raiz do projeto, independentemente de onde ele é chamado.
+cd "$(dirname "$0")/.." || exit 1
 
 VERBOSO=0
 [ "$1" = "-v" ] && VERBOSO=1
@@ -44,15 +47,15 @@ testar() {
 
 echo
 echo "== Grafos válidos (devem ser aceitos)"
-for f in dados/*.txt; do testar "$f" aceitar; done
+for f in tests/data/valid/*.txt; do testar "$f" aceitar; done
 
 echo
 echo "== Casos limite (devem ser aceitos)"
-for f in testes/leitor_grafo/casos_limite/*.txt; do testar "$f" aceitar; done
+for f in tests/data/edge_cases/*.txt; do testar "$f" aceitar; done
 
 echo
 echo "== Inválidos (devem ser rejeitados)"
-for f in testes/leitor_grafo/invalidos/*.txt; do testar "$f" rejeitar; done
+for f in tests/data/invalid/*.txt; do testar "$f" rejeitar; done
 
 echo
 echo "Resultado: $passou passaram, $falhou falharam"
