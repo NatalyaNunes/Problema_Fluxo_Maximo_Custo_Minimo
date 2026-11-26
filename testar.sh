@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Compila o projeto e roda o leitor nos grafos de dados/ e nos testes de testes/leitor_grafo/.
-#   - dados/*.txt e testes/leitor_grafo/casos_limite/*.txt devem ser ACEITOS (saída 0)
+# Compila o projeto e roda o leitor nos grafos de grafos/ e nos testes de testes/leitor_grafo/.
+#   - grafos/*.txt e testes/leitor_grafo/casos_limite/*.txt devem ser ACEITOS (saída 0)
 #   - testes/leitor_grafo/invalidos/*.txt devem ser REJEITADOS (saída diferente de 0)
 #
 # Uso: ./testar.sh        (mostra só o resumo de cada arquivo)
@@ -44,7 +44,7 @@ testar() {
 
 echo
 echo "== Grafos válidos (devem ser aceitos)"
-for f in dados/*.txt; do testar "$f" aceitar; done
+for f in grafos/*.txt; do testar "$f" aceitar; done
 
 echo
 echo "== Casos limite (devem ser aceitos)"
