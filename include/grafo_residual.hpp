@@ -40,8 +40,6 @@ class GrafoResidual {
 
         std::optional<ResultadoCaminho> menorCaminho(int fonte, int sumidouro) const;
 
-        std::vector<std::size_t> reconstruirCaminho(int fonte, int sumidouro,const std::vector<std::size_t>& arestaAnterior) const;
-
     private:
         void adicionarAresta(int origem, int destino, long long capacidade, long long custo);
 

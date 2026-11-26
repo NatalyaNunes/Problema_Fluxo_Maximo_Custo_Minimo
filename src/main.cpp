@@ -24,13 +24,7 @@ int main(int argc, char *argv[]) {
 
         long long fluxoMaximo = grafoResidual.edmondsKarp(g.fonte, g.sumidouro);
 
-        auto menorCaminho = grafoResidual.menorCaminho(g.fonte, g.sumidouro);
-
         std::cout<< "Fluxo maximo: " << fluxoMaximo << '\n';
-        
-        if (menorCaminho.has_value()){
-            std::cout<< "Menor custo: " << menorCaminho->custo << '\n';
-        }
 
     } catch (const std::exception &e) {
         std::cerr << "Erro: " << e.what() << "\n";
