@@ -25,6 +25,11 @@ struct ResultadoCaminho {
     std::vector<std::size_t> arestaAnterior;
 };
 
+struct ResultadoFluxo {
+    long long fluxo;
+    long long custo;
+};
+
 class GrafoResidual {
 
     private:
@@ -39,6 +44,10 @@ class GrafoResidual {
         long long edmondsKarp(int fonte, int sumidouro);
 
         std::optional<ResultadoCaminho> menorCaminho(int fonte, int sumidouro) const;
+
+        ResultadoFluxo fluxoCustoMinimo(int fonte, int sumidouro);
+
+        std::vector<ArestaFluxo> arestasOriginais() const;
 
     private:
         void adicionarAresta(int origem, int destino, long long capacidade, long long custo);
