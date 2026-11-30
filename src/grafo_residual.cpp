@@ -208,3 +208,43 @@ std::optional<ResultadoCaminho> GrafoResidual::menorCaminho(int fonte, int sumid
         arestaAnterior
     };
 }
+
+
+ResultadoFluxo GrafoResidual::fluxoCustoMinimo(int fonte, int sumidouro) {
+    for (ArestaFluxo& aresta : arestas) {
+        aresta.fluxo = 0;
+    }
+
+    ResultadoFluxo resultado{0, 0};
+
+    while (std::optional<ResultadoCaminho> caminho = menorCaminho(fonte, sumidouro)) {
+        const std::vector<std::size_t>& arestaAnterior = caminho->arestaAnterior;
+
+        long long gargalo = std::numeric_limits<long long>::max();
+        for (int v = sumidouro; v != fonte; v = arestas[arestaAnterior[v]].origem) {
+            gargalo = std::min(gargalo, arestas[arestaAnterior[v]].capacidadeResidual());
+        }
+
+        for (int v = sumidouro; v != fonte; v = arestas[arestaAnterior[v]].origem) {
+            std::size_t indiceDireta = arestaAnterior[v];
+            arestas[indiceDireta].fluxo += gargalo;
+            arestas[indiceDireta ^ 1U].fluxo -= gargalo;
+        }
+
+        resultado.fluxo += gargalo;
+        resultado.custo += gargalo * caminho->custo;
+    }
+
+    return resultado;
+}
+
+std::vector<ArestaFluxo> GrafoResidual::arestasOriginais() const {
+    std::vector<ArestaFluxo> originais;
+    originais.reserve(arestas.size() / 2);
+
+    for (std::size_t i = 0; i < arestas.size(); i += 2) {
+        originais.push_back(arestas[i]);
+    }
+
+    return originais;
+}

@@ -31,6 +31,8 @@ tests/run_tests.sh -v   # mostra também a saída do programa para cada arquivo
 
 O script confere se os grafos válidos e os casos limite foram **aceitos** e
 se os inválidos foram **rejeitados**, e mostra `PASSOU`/`FALHOU` para cada um.
+Quando o arquivo tem a linha `# Resposta esperada: fluxo máximo = X, custo mínimo = Y`,
+o script também confere se o programa calculou exatamente esse fluxo e esse custo.
 
 ## Grafos de teste
 
